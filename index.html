@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ERP Deposito de Bebidas (monolito)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 30px;
+            padding: 10px;
+            margin: 10px;
+        }
+
+        header nav {
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+            gap: 30px;
+        }
+
+
+        .cadastro-listar {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-evenly;
+            height: 500px;
+        }
+
+        .cadastro {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            padding: 10px;
+            margin: 10px;
+            flex: 1
+        }
+
+        .form-cadastro {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            padding: 30px;
+            margin: 20px;
+            border: 2px solid black;
+            border-radius: 10px;
+        }
+
+        .lista {
+            display: flex;
+            flex-direction: column;
+            justify-content: start;
+            align-items: start;
+            flex: 2;
+            padding: 5px;
+            margin: 5px;
+            height: 100%;
+        }
+
+        .ul-lista {
+            list-style: none;
+            padding: 10px;
+            margin: 10px;
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            gap: 5px;
+            overflow-y: auto;
+        }
+
+        .ul-lista li {
+            display: flex;
+            flex-direction: row;
+            background-color: beige;
+            border-radius: 10px;
+            gap: 10px;
+            padding: 5px;
+            margin: 1px;
+        }
+
+        ::-webkit-file-upload-button {
+            appearance: none;
+        }
+
+        ::-webkit-inner-spin-button {
+            appearance: none;
+        }
+
+        span {
+            display: flex;
+            flex-direction: row;
+            gap: 10px;
+        }
+
+        label {
+            width: 200px;
+        }
+
+        input {
+            width: 150px;
+            border-radius: 3px;
+        }
+
+        button {
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        footer {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container-footer {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            margin: 30px;
+        }
+
+        .alter-delete {
+            padding: 30px;
+            margin: 30px;
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+        }
+
+        .div-deletar {
+            border: 1px solid black;
+            padding: 30px;
+            border-radius: 20px;
+        }
+
+        .div-alter {
+            border: 1px solid black;
+            padding: 30px;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>Controle de Estoque</h2>
+        <nav>
+            <a href="#relatorios">Relatorios</a>
+        </nav>
+    </header>
+    <hr>
+    <main>
+
+        <section class="cadastro-listar">
+
+            <div class="cadastro">
+                <h2>Cadastro de Produtos</h2>
+                <form class="form-cadastro">
+
+                    <span>
+                        <label for="nome">Nome do Produto:</label>
+                        <input type="text" name="nome" id="nome" required>
+                    </span>
+
+                    <span>
+                        <label for="quantidade">Quantidade:</label>
+                        <input type="number" name="quantidade" id="quantidade" min="0" required>
+                    </span>
+
+                    <span>
+                        <label for="preco_compra">Preço de compra:</label>
+                        <input type="number" step="0.01" name="preco_compra" id="preco_compra" min="0" required>
+                    </span>
+
+                    <span>
+                        <label for="preco_venda">Preço para venda:</label>
+                        <input type="number" step="0.01" name="preco_venda" id="preco_venda" min="0" required>
+                    </span>
+
+                    <span>
+                        <label for="categoria">Categoria:</label>
+                        <input type="text" name="categoria" id="categoria" required>
+                    </span>
+
+                    <button type="submit">Enviar</button>
+
+                </form>
+            </div>
+
+            <hr>
+
+            <div class="lista">
+                <h2>Lista de Produtos</h2>
+                <ul class="ul-lista">
+                    /*implentar logica no JS*/
+                </ul>
+            </div>
+
+        </section>
+
+        <hr>
+
+        <section class="alter-delete">
+
+            <div class="div-deletar">
+                <form action="delete" class="deletar">
+                    <label for="delete">Deletar Item: </label>
+                    <input name="deleteID" type="number" placeholder="Digite o ID" id="deleteID">
+                    <button type="submit">Enviar</button>
+                </form>
+            </div>
+
+
+            <div class="div-alter">
+                <form action="alter" method="POST" class="alter">
+                    <label for="alterID">ID do Item:</label>
+                    <input name="alterID" type="number" placeholder="Ex: 101" id="alterID" required>
+
+                    <label for="alterItem">Coluna para alterar:</label>
+                    <select name="alterItem" id="alterItem" required>
+                        <option value="nome">Nome</option>
+                        <option value="quantidade">Quantidade</option>
+                        <option value="preco_compra">Preço de Compra</option>
+                        <option value="preco_venda">Preço de Venda</option>
+                        <option value="categoria">Categoria</option>
+                    </select>
+
+                    <label for="novoValor">Novo Valor:</label>
+                    <input name="novoValor" type="text" id="novoValor" placeholder="Digite o novo dado" required>
+
+                    <button type="submit">Atualizar Dados</button>
+                </form>
+            </div>
+
+        </section>
+
+    </main>
+
+    <hr>
+
+    <footer>
+        <div class="container-footer">
+            <h2>CRUD</h2>
+            <p>Criado por AGENOR SILVA RODRIGUES</p>
+        </div>
+    </footer>
+
+    <script>
+        class PacoteBuscador { //Script para fazer CRUD em api
+            constructor(baseURL) {
+                this.baseURL = baseURL;
+            }
+
+            get(endpoint) {
+                return fetch(this.baseURL + endpoint)
+                    .then(response => response.json());
+            }
+
+            put(endpoint, body) {
+                return this._send("put", endpoint, body);
+            }
+
+            post(endpoint, body) {
+                return this._send("post", endpoint, body);
+            }
+
+            delete(endpoint) {
+                return fetch(this.baseURL + endpoint, {
+                    method: "DELETE"
+                });
+            }
+
+            _send(method, endpoint, body) {
+                return fetch(this.baseURL + endpoint, {
+                    method,
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(body)
+                }).then(response => response.json());
+            }
+        }
+
+        const API = new PacoteBuscador("http://localhost:8080") //criando api com a url BASE
+        const form = document.querySelector(".form-cadastro"); //pega o que esta na classe
+        const ulLista = document.querySelector(".ul-lista"); // ''
+
+        form.addEventListener("submit", event => { //cria um ouvinte do botao enviar
+            event.preventDefault(); //evita recarregar a pagina
+
+            API.post("/produtos", {
+                nome: event.target.nome.value,
+                quantidade: event.target.quantidade.value,
+                preco_venda: event.target.preco_venda.value,
+                preco_compra: event.target.preco_compra.value,
+                categoria: event.target.categoria.value
+            }).then(data => {
+                carregarProdutos();
+                event.target.reset();
+            })
+        });
+
+        function carregarProdutos() {
+            API.get("/produtos")
+                .then(produtos => {
+                    ulLista.innerHTML = "";
+                    produtos.forEach(p => {
+                        const li = document.createElement("li");
+                        li.textContent = `ID: ${p.id} | Nome: ${p.nome} | Quantidade: ${p.quantidade} | Preço de Venda: R$${p.preco_venda} | Preço de Compra: R$${p.preco_compra} | Categoria: ${p.categoria}`;
+                        ulLista.appendChild(li);
+                    })
+                })
+                .catch(error => { console.error("Erro ao carregar produtos: ", error) });
+        }
+
+        const del = document.querySelector(".deletar");
+
+        del.addEventListener("submit", event => {
+            event.preventDefault();
+
+            API.delete(`/produtos/${event.target.deleteID.value}`).then(() => {
+                carregarProdutos();
+                event.target.reset();
+            })
+        })
+
+        const alt = document.querySelector(".alter");
+
+        alt.addEventListener("submit", event => {
+            event.preventDefault();
+
+            const id = event.target.alterID.value;
+            const coluna = event.target.alterItem.value;
+            const valor = event.target.novoValor.value;
+
+            // Criamos o objeto com a chave dinâmica
+            const corpoRequisicao = {
+                [coluna]: valor
+            };
+
+            API.put(`/produtos/${id}`, corpoRequisicao)
+                .then(data => {
+                    console.log("Sucesso:", data);
+                    carregarProdutos();
+                    event.target.reset();
+                })
+                .catch(error => {
+                    console.error("Erro na requisição:", error);
+                    alert("Erro ao atualizar. Verifique o console.");
+                });
+        });
+
+        window.addEventListener("DOMContentLoaded", carregarProdutos);
+    </script>
+
+</body>
+
+</html>
